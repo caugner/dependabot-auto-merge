@@ -1,0 +1,23 @@
+name: Debug - Check Run Event
+
+on:
+  check_run:
+    types:
+      - created
+      - completed
+      - rerequested
+      - requested_action
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print github.event payload
+        run: |
+          echo "## Check Run Event Payload" >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          echo '${{ toJSON(github.event) }}' | jq '.' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+          echo "Check Run Event Payload:"
+          echo '${{ toJSON(github.event) }}' | jq '.'

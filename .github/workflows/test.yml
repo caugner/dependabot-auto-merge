@@ -1,0 +1,21 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Random test that fails 50% of the time
+        run: |
+          if [ $((RANDOM % 2)) -eq 0 ]; then
+            echo "✅ Test passed!"
+            exit 0
+          else
+            echo "❌ Test failed!"
+            exit 1
+          fi

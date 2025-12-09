@@ -1,0 +1,17 @@
+name: Debug - Status Event
+
+on: status
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print github.event payload
+        run: |
+          echo "## Status Event Payload" >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          echo '${{ toJSON(github.event) }}' | jq '.' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+          echo "Status Event Payload:"
+          echo '${{ toJSON(github.event) }}' | jq '.'

@@ -1,0 +1,20 @@
+name: Debug - Check Suite Event
+
+on:
+  check_suite:
+    types:
+      - completed
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print github.event payload
+        run: |
+          echo "## Check Suite Event Payload" >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          echo '${{ toJSON(github.event) }}' | jq '.' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+          echo "Check Suite Event Payload:"
+          echo '${{ toJSON(github.event) }}' | jq '.'
