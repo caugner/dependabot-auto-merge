@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "@mdn/fred": "0.0.1"
+    "@mdn/fred": "2.0.1"
   }
 }
